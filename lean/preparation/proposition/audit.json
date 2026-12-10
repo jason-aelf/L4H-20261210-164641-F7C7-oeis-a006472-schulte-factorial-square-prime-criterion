@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m=1, the adjacent factorial is 0!=1 and the denominator is 2^0=1, giving the first term a(1)=1.",
+      "clause": "sequence-definition",
+      "conclusion": "The expression defines the same sequence value at each positive index used by the criterion.",
+      "definitions": "The numerator multiplies m factorial by (m−1) factorial, and the denominator is the entire power 2^(m−1).",
+      "dependencies": "The definition uses Mathlib natural factorial and Lean natural arithmetic. OEIS COMMENTS describes the expression as a product of triangular numbers.",
+      "hypotheses": "Positivity of m makes m−1 ordinary nonnegative subtraction and ensures the factorial inputs are natural numbers.",
+      "nonvacuity": "The first index m=1 occurs when n=2, and the universal criterion also evaluates arbitrarily large positive indices.",
+      "quantifiers": "The source defines the term for each positive integer m, and Lean’s local function accepts every such natural number.",
+      "scope_and_credit": "The factorial quotient is the NAME formula of OEIS A006472. Schulte’s dated contribution is the primality conjecture using that sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=2 the call is a(1), where the product is empty and the denominator is one. The guard excludes any use of a(0).",
+      "clause": "positive-index-and-exact-quotient",
+      "conclusion": "The denominator divides the factorial product on the relevant domain, so the Lean natural quotient agrees with the exact integer value.",
+      "definitions": "For positive indices the quotient is the product of j(j+1)/2 for j from 1 through m−1. Each factor is an integer because j and j+1 are consecutive.",
+      "dependencies": "OEIS records the first index in OFFSET and the triangular product in COMMENTS. The fixed Lean result also records exact divisibility at lines 165–166.",
+      "hypotheses": "The starting index is one, and the target’s guard 2≤n guarantees that every call to a(n−1) respects it.",
+      "nonvacuity": "The clause applies at n=2 and to every larger n, with positive denominators and a well-defined sequence value throughout.",
+      "quantifiers": "The manuscript specifies exact division for all m≥1. Each m=n−1 arising under the universal n bound satisfies this domain.",
+      "scope_and_credit": "The positive-index and exact-division statements explain the OEIS sequence. The Lean obligation is the primality biconditional using that sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two is included as the least eligible integer, while one, zero and negative integers all lie outside the quantified source range.",
+      "clause": "universal-domain",
+      "conclusion": "For each natural input admitted by the guard, the target requires the full divisibility-primality equivalence.",
+      "definitions": "On this integer domain, natural-number divisibility of the positive expression and natural primality have their ordinary integer meanings.",
+      "dependencies": "The comparison uses the discrete order on integers and natural numbers and preserves the source’s positive input to the quotient.",
+      "hypotheses": "The source guard n>1 is equivalent to 2≤n because n is discrete. It places no primality or parity restriction on the input.",
+      "nonvacuity": "The admissible range contains even and odd numbers and includes prime inputs such as two and composite inputs such as four.",
+      "quantifiers": "Every integer n>1 is quantified in the source. Identifying these integers with naturals gives exactly the guarded binder ∀ n : ℕ, 2 ≤ n →.",
+      "scope_and_credit": "This universal domain comes directly from the opening words of Werner Schulte’s dated A006472 conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=2 the tested value is 6 and the criterion is true on each side. At n=4 the tested value is 10 and each side is false.",
+      "clause": "primality-biconditional",
+      "conclusion": "The symbol ↔ requires both that divisibility implies primality and that primality implies divisibility, retaining the stated order and scope.",
+      "definitions": "The left side states that n divides the entire sum 2·a(n−1)+4. The right side is the standard natural primality predicate.",
+      "dependencies": "The requirement uses Mathlib predicates and the local sequence. The fixed Trureturing result proves this exact biconditional.",
+      "hypotheses": "The condition 2≤n governs each implication. The sequence index n−1 is positive, and the divisor n is positive.",
+      "nonvacuity": "The prime direction has an actual prime instance at n=2, where the divisibility premise of the other direction also holds.",
+      "quantifiers": "The biconditional lies under the same quantifier and guard for every integer greater than one as in the OEIS sentence.",
+      "scope_and_credit": "Schulte posed the full biconditional in 2020. Bala later attributed a written proof to Himane. The cited Trureturing declaration gives the formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0adceef6ad08d8aadf69073521453502877cf4d48bfc18c7d82bf720289176f0",
+  "repository": "lean4human/L4H-20261210-164641-F7C7-oeis-a006472-schulte-factorial-square-prime-criterion",
+  "reviewer_operation": "site-review-D-Ct8t90ZiooHdA7UOhh7DjeG-BpIBqccOqwbjKSFHg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README’s original statement and assumptions cover the A006472 NAME quotient, OFFSET first index, and the whole dated COMMENTS sentence. The four clause anchors account for the sequence, its exact-division range, the full integer quantifier and bound, and both implications. Every eligible integer corresponds to an eligible Lean natural number, and evaluating n−1 always uses the positive-index quotient. The later Bala observation and the distinct A000680 criterion have separate source coordinates. The frozen target retains Schulte’s scope and historical attribution.",
+  "source_digest": "e16f72fe54257a6fb0090e3141d0b241d61dbdb1cfc7f821e97b8e9796d3fbcf",
+  "target_id": "proposition"
+}
