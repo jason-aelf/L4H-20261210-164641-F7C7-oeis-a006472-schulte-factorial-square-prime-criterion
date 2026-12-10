@@ -24,6 +24,30 @@
           "value": "该判据用两个相邻阶乘构成的数列给出一个整除条件，并以此刻画素数。"
         }
       },
+      "review": {
+        "boundary_cases": "The least admissible n is two, which evaluates the first sequence value a(1)=1 using 0! and 2⁰. The values zero and one of n are outside the source domain.",
+        "correspondence": {
+          "conclusion": "Divisibility of the full sum 2·a(n−1)+4 by n is equivalent to primality of n, with both implications present in the Lean biconditional.",
+          "correspondence": "All eligible integers identify uniquely with natural numbers. The positive sequence index makes natural subtraction exact, and the factorial quotient is an exact natural-number quotient there.",
+          "definitions": "The local function multiplies the factorials of m and m−1 and divides by the power of two with exponent m−1. This matches the sequence at each positive index.",
+          "hypotheses": "The sole condition on the integer n is n>1. The natural-number guard 2 ≤ n covers exactly these integers and ensures that the sequence index n−1 is positive.",
+          "reviewer": "site-review-D-Ct8t90ZiooHdA7UOhh7DjeG-BpIBqccOqwbjKSFHg",
+          "scope": "The target covers Schulte’s 2020 A006472 conjecture. Bala’s prime-square observation and Schulte’s A000680 criterion have separate source coordinates.",
+          "source_statement": "OEIS A006472 NAME and OFFSET specify the sequence. Schulte’s dated COMMENTS sentence gives a divisibility criterion equivalent to primality for each integer greater than one."
+        },
+        "dependencies": "The frozen target uses Mathlib natural-number factorial, arithmetic, divisibility and primality. The separately prepared solution applies the fixed Trureturing declaration.",
+        "domains": "The manuscript uses positive integers m for the sequence. Integers n greater than one may be represented by natural numbers with 2 ≤ n.",
+        "evidence": {
+          "audit_sha256": "6af6c6d01d5319ce6ef14d06ac1033a8e5c6bfa701b2d09620f541120c5f05c2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0adceef6ad08d8aadf69073521453502877cf4d48bfc18c7d82bf720289176f0"
+        },
+        "nonvacuity": "The bound admits n=2 and n=4. At these inputs the divisibility and primality sides are both true and both false, respectively.",
+        "preparer": "site-publication-7e96a6d3e953feac10aa3e2de33768c1e71280d6",
+        "reviewer": "site-review-D-Ct8t90ZiooHdA7UOhh7DjeG-BpIBqccOqwbjKSFHg",
+        "source_sha256": "e16f72fe54257a6fb0090e3141d0b241d61dbdb1cfc7f821e97b8e9796d3fbcf",
+        "target_digest": "508b18ea5463a44bb03d3fc104401b443dcbc4f37405805da35a9d49470b9b9e"
+      },
       "source": {
         "authors": [
           "Werner Schulte"
@@ -34,7 +58,7 @@
         "revision": "7e96a6d3e953feac10aa3e2de33768c1e71280d6",
         "sha256": "e16f72fe54257a6fb0090e3141d0b241d61dbdb1cfc7f821e97b8e9796d3fbcf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "508b18ea5463a44bb03d3fc104401b443dcbc4f37405805da35a9d49470b9b9e"
     }
   }
