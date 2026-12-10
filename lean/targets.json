@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-164641-F7C7-oeis-a006472-schulte-factorial-square-prime-criterion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $m$, define the $m$th term of OEIS A006472 by\n\n$$a(m)=\\frac{m!\\,(m-1)!}{2^{m-1}}.$$\n\nProve that for every integer $n>1$,\n\n$$n\\mid\\bigl(2a(n-1)+4\\bigr)\\quad\\Longleftrightarrow\\quad n\\text{ is prime}.$$",
+          "title": "Schulte’s factorial-square primality criterion (OEIS A006472)",
+          "value": "The criterion characterizes primes by a single divisibility test on a sequence formed from two consecutive factorials."
+        },
+        "zh": {
+          "statement": "对每个正整数 $m$，OEIS A006472 的第 $m$ 项定义为\n\n$$a(m)=\\frac{m!\\,(m-1)!}{2^{m-1}}.$$\n\n证明对每个大于 $1$ 的整数 $n$，都有\n\n$$n\\mid\\bigl(2a(n-1)+4\\bigr)\\quad\\Longleftrightarrow\\quad n\\text{ 是素数}$$。",
+          "title": "Schulte 的阶乘平方素性判据（OEIS A006472）",
+          "value": "该判据用两个相邻阶乘构成的数列给出一个整除条件，并以此刻画素数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Werner Schulte"
+        ],
+        "locator": "A006472, COMMENTS (%C), the conjecture dated 4 October 2020 beginning “Conjecture: For n > 1, n divides”. NAME (%N) gives the factorial quotient and OFFSET (%O) starts the index at 1.",
+        "path": "README.md",
+        "prior_credit": "OEIS A006472 credits Djamel Himane with a written proof of Schulte’s conjecture. The fixed Trureturing theorem proves the full biconditional for every natural number $n\\ge 2$.",
+        "revision": "7e96a6d3e953feac10aa3e2de33768c1e71280d6",
+        "sha256": "e16f72fe54257a6fb0090e3141d0b241d61dbdb1cfc7f821e97b8e9796d3fbcf"
+      },
+      "state": "preparing",
+      "target_digest": "508b18ea5463a44bb03d3fc104401b443dcbc4f37405805da35a9d49470b9b9e"
+    }
+  }
 }
