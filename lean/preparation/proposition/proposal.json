@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $m$, define the $m$th term of OEIS A006472 by\n\n$$a(m)=\\frac{m!\\,(m-1)!}{2^{m-1}}.$$",
+      "id": "sequence-definition",
+      "lean_fragment": "let a (m : ℕ) : ℕ := (m.factorial * (m - 1).factorial) / 2 ^ (m - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence is indexed from $1$. The quotient defining $a(m)$ is an exact integer quotient for every $m\\ge 1$.",
+      "id": "positive-index-and-exact-quotient",
+      "lean_fragment": "a (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n>1$,",
+      "id": "universal-domain",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$n\\mid\\bigl(2a(n-1)+4\\bigr)\\quad\\Longleftrightarrow\\quad n\\text{ is prime}.$$",
+      "id": "primality-biconditional",
+      "lean_fragment": "n ∣ 2 * a (n - 1) + 4 ↔ n.Prime",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7e96a6d3e953feac10aa3e2de33768c1e71280d6",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the same sequence at every index it uses and states the full equivalence for every natural number at least two.",
+      "credit": "Werner Schulte posed the criterion in OEIS A006472 on 4 October 2020. Peter Bala credits Djamel Himane with a written proof. The fixed Trureturing declaration gives the Lean proof.",
+      "motivation": "The factorial quotient in OEIS A006472 expresses primality of each integer greater than one as one divisibility test.",
+      "statement": "For each positive integer $m$, define the $m$th term of OEIS A006472 by\n\n$$a(m)=\\frac{m!\\,(m-1)!}{2^{m-1}}.$$\n\nProve that for every integer $n>1$,\n\n$$n\\mid\\bigl(2a(n-1)+4\\bigr)\\quad\\Longleftrightarrow\\quad n\\text{ is prime}.$$",
+      "title": "Schulte’s factorial-square primality criterion (OEIS A006472)"
+    },
+    "zh": {
+      "contribution": "Lean 目标在判据涉及的正整数下标使用同一个阶乘商，并对全部不小于二的自然数陈述整除与素性的双向等价。",
+      "credit": "Werner Schulte 于 2020 年 10 月 4 日在 OEIS A006472 提出猜想。Peter Bala 的评论将书面证明归于 Djamel Himane。固定的 Trureturing 声明给出 Lean 证明。",
+      "motivation": "OEIS A006472 把两个相邻阶乘组成一个整数商。Schulte 的判据用这个数列的一项检验每个大于一的整数是否为素数。",
+      "statement": "对每个正整数 $m$，OEIS A006472 的第 $m$ 项定义为\n\n$$a(m)=\\frac{m!\\,(m-1)!}{2^{m-1}}.$$\n\n证明对每个大于 $1$ 的整数 $n$，都有\n\n$$n\\mid\\bigl(2a(n-1)+4\\bigr)\\quad\\Longleftrightarrow\\quad n\\text{ 是素数}$$。",
+      "title": "Schulte 的阶乘平方素性判据（OEIS A006472）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-164641-F7C7-oeis-a006472-schulte-factorial-square-prime-criterion",
+  "review_scope": {
+    "boundary_cases": "The least admissible n is two, which evaluates the first sequence value a(1)=1 using 0! and 2⁰. The values zero and one of n are outside the source domain.",
+    "correspondence": {
+      "conclusion": "Divisibility of the full sum 2·a(n−1)+4 by n is equivalent to primality of n, with both implications present in the Lean biconditional.",
+      "correspondence": "All eligible integers identify uniquely with natural numbers. The positive sequence index makes natural subtraction exact, and the factorial quotient is an exact natural-number quotient there.",
+      "definitions": "The local function multiplies the factorials of m and m−1 and divides by the power of two with exponent m−1. This matches the sequence at each positive index.",
+      "hypotheses": "The sole condition on the integer n is n>1. The natural-number guard 2 ≤ n covers exactly these integers and ensures that the sequence index n−1 is positive.",
+      "reviewer": "site-review-D-Ct8t90ZiooHdA7UOhh7DjeG-BpIBqccOqwbjKSFHg",
+      "scope": "The target covers Schulte’s 2020 A006472 conjecture. Bala’s prime-square observation and Schulte’s A000680 criterion have separate source coordinates.",
+      "source_statement": "OEIS A006472 NAME and OFFSET specify the sequence. Schulte’s dated COMMENTS sentence gives a divisibility criterion equivalent to primality for each integer greater than one."
+    },
+    "dependencies": "The frozen target uses Mathlib natural-number factorial, arithmetic, divisibility and primality. The separately prepared solution applies the fixed Trureturing declaration.",
+    "domains": "The manuscript uses positive integers m for the sequence. Integers n greater than one may be represented by natural numbers with 2 ≤ n.",
+    "nonvacuity": "The bound admits n=2 and n=4. At these inputs the divisibility and primality sides are both true and both false, respectively.",
+    "preparer": "site-publication-7e96a6d3e953feac10aa3e2de33768c1e71280d6",
+    "reviewer": "site-review-D-Ct8t90ZiooHdA7UOhh7DjeG-BpIBqccOqwbjKSFHg",
+    "source_sha256": "e16f72fe54257a6fb0090e3141d0b241d61dbdb1cfc7f821e97b8e9796d3fbcf",
+    "target_digest": "508b18ea5463a44bb03d3fc104401b443dcbc4f37405805da35a9d49470b9b9e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Werner Schulte"
+    ],
+    "locator": "A006472, COMMENTS (%C), the conjecture dated 4 October 2020 beginning “Conjecture: For n > 1, n divides”. NAME (%N) gives the factorial quotient and OFFSET (%O) starts the index at 1.",
+    "path": "README.md",
+    "prior_credit": "OEIS A006472 credits Djamel Himane with a written proof of Schulte’s conjecture. The fixed Trureturing theorem proves the full biconditional for every natural number $n\\ge 2$.",
+    "revision": "7e96a6d3e953feac10aa3e2de33768c1e71280d6",
+    "sha256": "e16f72fe54257a6fb0090e3141d0b241d61dbdb1cfc7f821e97b8e9796d3fbcf"
+  },
+  "source_digest": "e16f72fe54257a6fb0090e3141d0b241d61dbdb1cfc7f821e97b8e9796d3fbcf",
+  "sources": {
+    "README.md": {
+      "sha256": "e16f72fe54257a6fb0090e3141d0b241d61dbdb1cfc7f821e97b8e9796d3fbcf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let a (m : ℕ) : ℕ := (m.factorial * (m - 1).factorial) / 2 ^ (m - 1)\n  ∀ n : ℕ, 2 ≤ n → (n ∣ 2 * a (n - 1) + 4 ↔ n.Prime)\n",
+    "state": "preparing",
+    "target_digest": "508b18ea5463a44bb03d3fc104401b443dcbc4f37405805da35a9d49470b9b9e"
+  },
+  "target_id": "proposition"
+}
